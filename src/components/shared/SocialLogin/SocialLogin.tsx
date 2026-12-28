@@ -3,6 +3,7 @@ import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Swal from "sweetalert2";
 
 const SocialLogin = () => {
     const [googleLoading, setGoogleLoading] = useState(false);
@@ -25,18 +26,22 @@ const SocialLogin = () => {
     // Facebook login handler
     const handleFacebookLogin = async () => {
         setFacebookLoading(true);
-        console.log("Facebook login initiated");
-        try {
-            await signIn("facebook", {
-                redirectTo: callbackUrl || "/",
-            });
-        } catch (error) {
-            setFacebookLoading(false);
-            console.error(
-                "Error occurred while logging in with Facebook:",
-                error,
-            );
-        }
+        Swal.fire({
+            title: "Coming Soon",
+            text: "This feature is currently disabled",
+            icon: "info",
+        });
+        // try {
+        //     await signIn("facebook", {
+        //         redirectTo: callbackUrl || "/",
+        //     });
+        // } catch (error) {
+        //     setFacebookLoading(false);
+        //     console.error(
+        //         "Error occurred while logging in with Facebook:",
+        //         error,
+        //     );
+        // }
     };
 
     return (

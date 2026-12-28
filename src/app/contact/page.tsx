@@ -13,8 +13,8 @@ const contactInfo = [
         title: "Office",
         info: "100 Architecture Lane\nSan Francisco, CA 94102",
     },
-    { icon: Phone, title: "Phone", info: "+1 (555) 123-4567" },
-    { icon: Mail, title: "Email", info: "hello@blueprint.estate" },
+    { icon: Phone, title: "Phone", info: "+880 17010-28688" },
+    { icon: Mail, title: "Email", info: "mdrakeebhasan1@gmail.com" },
     {
         icon: Clock,
         title: "Hours",
@@ -44,7 +44,7 @@ const ContactPage = () => {
         setLoading(true);
         try {
             const res = await useaxios.post(
-                `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/contacts`,
+                `${process.env.NEXT_PUBLIC_API_URL}/contacts`,
                 data,
             );
             if (res.data.success) {
@@ -67,6 +67,7 @@ const ContactPage = () => {
             setLoading(false);
         }
     };
+
     return (
         <>
             <div className="pt-5 pb-16">
